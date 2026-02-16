@@ -6,6 +6,7 @@ import lombok.extern.slf4j.Slf4j;
 import me.zhyd.justauth.cache.AuthStateRedisCache;
 import me.zhyd.justauth.custom.AuthMyGitlabRequest;
 import me.zhyd.justauth.service.UserService;
+import me.zhyd.oauth.cache.AuthStateCache;
 import me.zhyd.oauth.config.AuthConfig;
 import me.zhyd.oauth.enums.scope.*;
 import me.zhyd.oauth.exception.AuthException;
@@ -48,6 +49,8 @@ public class RestAuthController {
     private AuthStateRedisCache stateRedisCache;
     @Autowired
     private UserService userService;
+    @Autowired
+    private AuthStateCache authStateCache;
 
     @RequestMapping("/render/{source}")
     @ResponseBody
@@ -171,10 +174,10 @@ public class RestAuthController {
                 break;
             case "gitee":
                 authRequest = new AuthGiteeRequest(AuthConfig.builder()
-                        .clientId("")
-                        .clientSecret("")
-                        .redirectUri("http://127.0.0.1:8443/oauth/callback/gitee")
-                        .scopes(AuthScopeUtils.getScopes(AuthGiteeScope.values()))
+                        .clientId("ae81e19124dd89c6e894b1918f3bc39b898e476a7b0de2b192796012dbc87e1f")
+                        .clientSecret("41cf188c3ff16126d08b13d1511585c2d3f287eb2932df08e25bbf0dd3063ddb")
+                        .redirectUri("http://localhost:8443/oauth/callback/gitee")
+//                        .scopes(AuthScopeUtils.getScopes(AuthGiteeScope.values()))
                         .build(), stateRedisCache);
                 break;
             case "weibo":
